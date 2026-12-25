@@ -40,6 +40,11 @@
   --tile-b-bg:   #e4e9dc;  --tile-b-ink: #28392d;   /* Swa-Swasthya */
   --tile-c-bg:   #efdfd4;  --tile-c-ink: #71341f;   /* Cluckin */
 
+  /* Elevation. Tinted with the ink rather than pure black, so shadows stay
+     warm on the cream. 1 is a card at rest, 2 the one card that leads. */
+  --shadow-1: 0 1px 2px rgba(60,44,24,.05), 0 6px 18px -6px rgba(60,44,24,.10);
+  --shadow-2: 0 1px 2px rgba(60,44,24,.06), 0 18px 40px -14px rgba(60,44,24,.20);
+
   --display: "Instrument Serif", Georgia, "Times New Roman", serif;
   --heading: "Archivo", "Inter", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
   --font:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -652,8 +657,8 @@ li:last-child { margin-bottom: 0; }
 .role__scope strong { color: var(--ink); font-weight: 600; }
 
 /* The three achievements a recruiter should take away in one pass. The
-   hierarchy is type size and a single accent figure, not a coloured card:
-   the rest of the page has no boxes and these should not introduce any. */
+   hierarchy is type size and a single accent figure. On the home page they
+   sit in inset panels; see "Depth" at the end of this file. */
 .wins { display: grid; gap: 1.6rem; margin: 0 0 1.75rem; }
 .win__metric {
   display: block; font-family: var(--display);
@@ -1104,8 +1109,7 @@ li:last-child { margin-bottom: 0; }
   margin: 0; padding-block: 2rem;
   border-top: 1px solid var(--line);
 }
-/* A drawn quote mark rather than a card: the rest of the page has no boxes,
-   and the glyph does the same job of marking this as someone else's words. */
+/* The drawn quote mark says these are someone else's words. */
 .quote::before {
   content: "\201C";
   display: block; font-family: var(--display);
@@ -1609,4 +1613,82 @@ li:last-child { margin-bottom: 0; }
     box-sizing: border-box;
   }
   .portfolio-home .hero__actions .link-under::before { content: none; }
+}
+
+/* --- depth ----------------------------------------------------------------
+
+   Experience to Endorsements used to be text set straight on the ground with
+   hairlines between, below two sections built from white cards, so the page
+   went flat halfway down. Three levels now: the ground, a raised card, and an
+   inset panel inside a card. No hover lift, because none of these are links
+   and a card that rises under the cursor promises a click. */
+.portfolio-home .role,
+.portfolio-home .about,
+.portfolio-home .creds-split,
+.portfolio-home .quote {
+  background: var(--surface); border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+}
+
+/* Experience: one card per role, the current one raised highest. */
+.portfolio-home .timeline { border-top: 0; display: grid; gap: 1.25rem; }
+.portfolio-home .role { padding: 2.25rem; }
+.portfolio-home .role--past { padding: 1.75rem 2.25rem; }
+.portfolio-home .role:not(.role--past) { box-shadow: var(--shadow-2); }
+.portfolio-home .role__scope { border-bottom: 0; padding-bottom: 0; }
+.portfolio-home .win {
+  padding: 1.35rem; background: var(--bg); border: 1px solid var(--line);
+}
+@media (min-width: 64rem) {
+  .portfolio-home .wins { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+}
+
+/* About: the note becomes the inset panel, so the card has a front and a back. */
+.portfolio-home .about { padding: 2.25rem; gap: 1.75rem; }
+.portfolio-home .about__note {
+  padding: 1.35rem 1.5rem; background: var(--bg);
+  border: 1px solid var(--line); max-width: none;
+}
+.portfolio-home .about .portfolio-more { margin-bottom: -1rem; }
+.portfolio-home .skill-group:last-child { border-bottom: 0; }
+
+/* Credentials: one card. The disclosure is the third child of a two-column
+   grid, so it used to land under the label and open its list 13rem wide. */
+.portfolio-home .creds-split { padding: 0.5rem 2.25rem; }
+.portfolio-home .cred-row:last-child { border-bottom: 0; }
+.portfolio-home .certs { gap: 1rem; }
+.portfolio-home .cert {
+  padding: 1rem 1.15rem; background: var(--bg); border: 1px solid var(--line);
+  align-content: start;      /* a short one beside a tall one keeps its lines together */
+}
+/* Two across leaves about 200px a panel on a tablet once the card has padding. */
+@media (min-width: 46rem) and (max-width: 63.99rem) {
+  .portfolio-home .certs { grid-template-columns: minmax(0, 1fr); }
+}
+.portfolio-home .cred-row > .portfolio-more { margin-top: 1rem; border-top: 0; }
+@media (min-width: 52rem) {
+  .portfolio-home .cred-row > .portfolio-more { grid-column: 2; }
+}
+
+/* Endorsements: names line up along the bottom however long the quote runs. */
+.portfolio-home .quotes { gap: 1.5rem; }
+.portfolio-home .quote { display: flex; flex-direction: column; padding: 2rem 1.75rem 1.75rem; }
+.portfolio-home .quote figcaption {
+  margin-top: auto; padding-top: 1.1rem; border-top: 1px solid var(--line);
+}
+
+@media (max-width: 44rem) {
+  .portfolio-home .role,
+  .portfolio-home .role--past,
+  .portfolio-home .about { padding: 1.25rem; }
+  .portfolio-home .creds-split { padding: 0 1.25rem; }
+  .portfolio-home .wins { gap: 0.75rem; }
+  .portfolio-home .win { padding: 1.1rem; }
+  .portfolio-home .about__note { padding: 1.1rem; }
+  .portfolio-home .quotes { gap: 1rem; }
+  .portfolio-home .quote { padding: 1.5rem 1.25rem 1.25rem; }
+}
+@media print {
+  .portfolio-home .role, .portfolio-home .about,
+  .portfolio-home .creds-split, .portfolio-home .quote { box-shadow: none; }
 }
