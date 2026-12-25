@@ -100,6 +100,14 @@ li:last-child { margin-bottom: 0; }
 }
 .skip-link:focus { left: 0; }
 
+/* Visible to a screen reader only. Lets eight "Read on LinkedIn" links carry
+   eight different accessible names without repeating the title on screen. */
+.u-sr {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
 /* --- shared type ---------------------------------------------------------- */
 
 /* Wide-tracked micro caps — the connective tissue of the whole layout. */
@@ -920,6 +928,19 @@ li:last-child { margin-bottom: 0; }
 }
 .posts__cta { margin: 2.25rem 0 0; }
 
+/* Every embed carries its own link underneath, so a frame that never renders
+   still leaves a post you can open. Eight frames at a fixed 670px used to be
+   5,360px of blank page with nothing to click in any of it.
+
+   The frame cannot be collapsed when the embed fails: a cross-origin iframe
+   fires load and reports a null contentDocument whether it rendered, was
+   refused by X-Frame-Options, or was aborted by a blocker. All three states
+   are identical from script, by design. So the link below the frame is the
+   fix, not a script. */
+/* Above the frame, not under it: a blocked card is 670px of nothing, and a
+   link below that is a link below the fold. */
+.post__link { margin: 0 0 0.9rem; }
+
 /* The home preview is exactly three, and auto-fit left the third stranded on
    its own row between 1024 and 1280. Fixed at three from laptop width up,
    where 3 x 304px still clears what the embed needs. */
@@ -928,7 +949,9 @@ li:last-child { margin-bottom: 0; }
 }
 .posts__note {
   display: flex; align-items: flex-start; gap: 0.6rem;
-  margin: 2rem 0 0; max-width: var(--measure);
+  /* Above the list, not below it: this is the text that explains a blank card,
+     and it used to sit past eight of them. */
+  margin: 0 0 2rem; max-width: var(--measure);
   font-size: 0.875rem; color: var(--ink-3);
 }
 .posts__note .icon { margin-top: 0.28em; color: var(--ink-3); flex: none; }
