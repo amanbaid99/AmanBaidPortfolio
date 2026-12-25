@@ -928,14 +928,14 @@ li:last-child { margin-bottom: 0; }
 }
 .posts__cta { margin: 2.25rem 0 0; }
 
-/* Every embed carries its own link underneath, so a frame that never renders
+/* Every embed carries its own link above it, so a frame that never renders
    still leaves a post you can open. Eight frames at a fixed 670px used to be
    5,360px of blank page with nothing to click in any of it.
 
    The frame cannot be collapsed when the embed fails: a cross-origin iframe
    fires load and reports a null contentDocument whether it rendered, was
    refused by X-Frame-Options, or was aborted by a blocker. All three states
-   are identical from script, by design. So the link below the frame is the
+   are identical from script, by design. So the link above the frame is the
    fix, not a script. */
 /* Above the frame, not under it: a blocked card is 670px of nothing, and a
    link below that is a link below the fold. */
