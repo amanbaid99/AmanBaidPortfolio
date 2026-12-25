@@ -65,7 +65,10 @@
   function initSplitHeadings() {
     if (reduced || !("IntersectionObserver" in window)) return;
 
-    var heads = document.querySelectorAll(".hero__name, .section__title, .case-hero__title");
+    // The page hero only. This used to include .section__title, which put a
+    // word-by-word rise on all eight headings: motion as decoration rather
+    // than as emphasis. The section titles still get the plain reveal.
+    var heads = document.querySelectorAll(".hero__name, .case-hero__title");
     if (!heads.length) return;
 
     Array.prototype.forEach.call(heads, function (h) {
@@ -226,8 +229,16 @@
       // between two sections that overlap the viewport.
       var current = null;
       sections.forEach(function (s) { if (!current && visible[s.id]) current = s.id; });
-      Array.prototype.forEach.call(links, function (l) { l.classList.remove("is-active"); });
-      if (current && map[current]) map[current].classList.add("is-active");
+      Array.prototype.forEach.call(links, function (l) {
+        l.classList.remove("is-active");
+        l.removeAttribute("aria-current");
+      });
+      if (current && map[current]) {
+        map[current].classList.add("is-active");
+        // The underline said which section you were in; nothing said it to a
+        // screen reader.
+        map[current].setAttribute("aria-current", "true");
+      }
     }, { rootMargin: "-45% 0px -45% 0px" });
 
     sections.forEach(function (s) { observer.observe(s); });

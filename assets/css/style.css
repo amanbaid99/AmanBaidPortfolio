@@ -31,6 +31,15 @@
      Display-size accent text keeps the brand colour: it only needs 3:1. */
   --accent-ink:  #ac4c2e;
 
+  /* Project preview tiles. Three grounds, each with its own ink. These used
+     to be loose hex in the layout rules, which is the one thing the rest of
+     this file does not do. Measured on their own ground: 13.16:1, 9.91:1,
+     7.31:1, 13.95:1. */
+  --tile-bg:     #e8e0d1;
+  --tile-a-bg:   #232a25;  --tile-a-ink: #f6f2ea;   /* Repd */
+  --tile-b-bg:   #e4e9dc;  --tile-b-ink: #28392d;   /* Swa-Swasthya */
+  --tile-c-bg:   #efdfd4;  --tile-c-ink: #71341f;   /* Cluckin */
+
   --display: "Instrument Serif", Georgia, "Times New Roman", serif;
   --heading: "Archivo", "Inter", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
   --font:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -79,6 +88,11 @@ li { margin-bottom: 0.4em; }
 li:last-child { margin-bottom: 0; }
 
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* The ring is near-black, so on the dark band and the footer it measured
+   1.00:1 against their own ground: seven links with no visible focus at all,
+   the email address among them. Light ink there instead, 16.38:1. */
+.band :focus-visible,
+.site-footer :focus-visible { outline-color: var(--on-dark); }
 
 .skip-link {
   position: absolute; left: -9999px; top: 0; z-index: 100;
@@ -172,7 +186,9 @@ li:last-child { margin-bottom: 0; }
 
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(241, 240, 236, .88);
+  /* Same cream as the page. At rgba(241,240,236,.88) the bar composited
+     to #f2f0ec over a #f6f2ea ground and left a visible seam at the top. */
+  background: rgba(246, 242, 234, .88);
   backdrop-filter: saturate(180%) blur(10px);
   border-bottom: 1px solid transparent;
   transition: border-color .25s var(--ease);
@@ -291,7 +307,7 @@ li:last-child { margin-bottom: 0; }
 .btn--ghost { background: transparent; color: var(--ink); }
 .btn--ghost:hover { background: var(--black); color: var(--on-dark); border-color: var(--black); }
 
-.btn--sm { padding: 0.6rem 1rem; font-size: 0.625rem; letter-spacing: 0.14em; }
+.btn--sm { padding: 0.6rem 1rem; font-size: 0.6875rem; letter-spacing: 0.14em; }
 
 .btn .icon { transition: transform .25s var(--ease); }
 .btn:hover .icon--shift { transform: translateX(3px); }
@@ -348,7 +364,10 @@ li:last-child { margin-bottom: 0; }
 .hero__positioning {
   font-size: clamp(1.0625rem, 1.9vw, 1.25rem);
   line-height: 1.5; color: var(--ink-2);
-  max-width: 30rem; margin: 0 0 1.75rem;
+  /* 30rem left a 440px hole between this paragraph and the portrait at 1440px
+     while the metrics strip below ran the full column. 36rem is what the
+     column actually offers at laptop width. */
+  max-width: 36rem; margin: 0 0 1.75rem;
 }
 .hero__positioning strong { color: var(--ink); font-weight: 600; }
 /* The highlight carries side padding, so a mid-phrase line break left a
@@ -437,10 +456,10 @@ li:last-child { margin-bottom: 0; }
   .next-project { padding-block: 2.25rem; }
 }
 
-/* 10px uppercase with wide tracking is the one size that stops being legible
-   on a phone. The 11px labels are left alone; only the smallest lift. */
+/* Every uppercase micro-label is 11px now, at every width: 9px and 10px with
+   0.14em tracking sat under the legibility floor on a desktop too, not only on
+   a phone. The phone keeps the roomier button padding. */
 @media (max-width: 44rem) {
-  .btn--sm, .link-under, .project__links .link-under { font-size: 0.6875rem; }
   .btn--sm { padding: 0.8rem 1.05rem; }
 }
 
@@ -656,7 +675,7 @@ li:last-child { margin-bottom: 0; }
 .more > summary::-webkit-details-marker { display: none; }
 .more > summary::before {
   content: "+"; font-family: var(--font); font-size: 1rem; line-height: 1;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .more[open] > summary::before { content: "\2212"; }
 .more > summary:hover, .more > summary:focus-visible { color: var(--ink); }
@@ -743,7 +762,7 @@ li:last-child { margin-bottom: 0; }
   display: inline-flex; align-items: center; gap: 0.4rem;
   padding: 0.24rem 0.6rem;
   border: 1px solid var(--line); border-radius: 999px;
-  font-family: var(--heading); font-size: 0.5625rem; font-weight: 600;
+  font-family: var(--heading); font-size: 0.6875rem; font-weight: 600;
   letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--ink-2); background: var(--surface);
   white-space: nowrap;
@@ -836,7 +855,7 @@ li:last-child { margin-bottom: 0; }
 }
 .shot__cap {
   margin: 0.7rem 0 0;
-  font-family: var(--heading); font-size: 0.625rem; font-weight: 600;
+  font-family: var(--heading); font-size: 0.6875rem; font-weight: 600;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3);
 }
 
@@ -877,7 +896,9 @@ li:last-child { margin-bottom: 0; }
   font-size: 0.6875rem; font-weight: 600;
   letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3);
 }
-.compare__col--real .compare__head { color: var(--accent); border-bottom-color: var(--accent); }
+/* accent-ink on the label (4.91:1 at this size, against 4.23:1 for the brand
+   terracotta); the rule under it is not text, so it keeps the brand colour. */
+.compare__col--real .compare__head { color: var(--accent-ink); border-bottom-color: var(--accent); }
 .compare ul { list-style: none; margin: 0; padding: 0; }
 .compare li { margin: 0 0 0.6rem; font-size: 0.9375rem; color: var(--ink-2); }
 
@@ -973,7 +994,7 @@ li:last-child { margin-bottom: 0; }
 .cert__verify {
   grid-column: 2; grid-row: 1 / span 2; align-self: center;
   display: inline-flex; align-items: center; gap: 0.35rem;
-  font-size: 0.625rem; font-weight: 600;
+  font-size: 0.6875rem; font-weight: 600;
   letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--ink-3); white-space: nowrap;
   border-bottom: 1px solid var(--line);
@@ -1030,7 +1051,7 @@ li:last-child { margin-bottom: 0; }
    and color and is more specific, so an unscoped .study__label lost both and
    these rendered as ordinary 15px paragraphs. */
 .study__body .study__label {
-  font-family: var(--heading); font-size: 0.5625rem; font-weight: 600;
+  font-family: var(--heading); font-size: 0.6875rem; font-weight: 600;
   letter-spacing: 0.18em; text-transform: uppercase;
   color: var(--ink-3); margin: 0 0 0.35rem;
 }
@@ -1164,7 +1185,16 @@ li:last-child { margin-bottom: 0; }
 }
 
 .case-block { padding-block: 2.75rem; border-top: 1px solid var(--line); }
-.case-block__title { display: flex; align-items: center; gap: 0.55rem; margin: 0 0 1.25rem; color: var(--accent); }
+/* accent-ink, not accent: at 11px the brand terracotta measured 4.23:1 on the
+   cream ground and 3.90:1 on the alt, both under the 4.5:1 that text this size
+   needs. Bigger than the shared micro-cap size too, because this is the only
+   heading in the block and it was rendering smaller than the body under it. */
+.case-block__title {
+  display: flex; align-items: center; gap: 0.55rem; margin: 0 0 1.25rem;
+  /* 1.05 is the display leading from the h1-h4 rule, which is wrong for
+     tracked micro-caps that wrap to three lines in an 11rem rail. */
+  font-size: 0.8125rem; line-height: 1.4; color: var(--accent-ink);
+}
 .case-block__body { max-width: var(--measure); }
 .case-block__body p, .case-block__body li { color: var(--ink-2); }
 .case-block__body strong { color: var(--ink); font-weight: 600; }
@@ -1231,6 +1261,12 @@ li:last-child { margin-bottom: 0; }
    Trade-off accepted: the summary text is not selectable under the overlay. */
 .project__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .project__links { position: relative; z-index: 2; }
+/* The impact line can carry a link of its own: Swa-Swasthya names its live
+   URL there. Without this the overlay above sat on top of it and a click went
+   to the case study instead of the site the link named (keyboard went to the
+   right place, which made it worse, not better). Scoped to the anchor, so the
+   rest of the line still opens the card. */
+.project__impact a { position: relative; z-index: 2; }
 
 .js .reveal { opacity: 0; transform: translateY(18px); }
 .js .reveal.is-visible {
@@ -1326,7 +1362,7 @@ li:last-child { margin-bottom: 0; }
   font-family: var(--font); font-size: 13px; font-weight: 500;
   fill: var(--ink); text-anchor: middle;
 }
-.flow__label--accent { fill: var(--accent); font-weight: 600; }
+.flow__label--accent { fill: var(--accent-ink); font-weight: 600; }
 .flow__sub {
   font-family: var(--font); font-size: 10.5px; font-weight: 600;
   letter-spacing: 0.14em; text-transform: uppercase;
@@ -1338,7 +1374,9 @@ li:last-child { margin-bottom: 0; }
    rules because a media query adds no specificity. */
 @media (max-width: 44rem) {
   .flow__label { font-size: 15px; }
-  .flow__sub { font-size: 12px; }
+  /* 12 user units rendered at 10.2px once the 0.848 viewBox scale is applied
+     at 390px, which is under the floor; 13.5 renders at 11.4px. */
+  .flow__sub { font-size: 13.5px; }
 }
 
 /* GitHub link in the header, sitting between the nav and the Resume button. */
@@ -1361,7 +1399,7 @@ li:last-child { margin-bottom: 0; }
 
 /* Links row on a side build. */
 .project__links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1.1rem 0 0; }
-.project__links .link-under { font-size: 0.625rem; }
+.project__links .link-under { font-size: 0.6875rem; }
 .notice code, .case-block__body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.85em; background: var(--surface);
@@ -1389,17 +1427,17 @@ li:last-child { margin-bottom: 0; }
 
 /* Homepage refinements: retain the shared case-study styles. */
 .portfolio-home .hero { padding-bottom: 2rem; }
-.portfolio-home .hero__positioning { max-width: 30rem; }
+.portfolio-home .hero__positioning { max-width: 36rem; }
 .portfolio-home .projects--selected { gap: 1.5rem; }
 .portfolio-home .project--selected { padding: 1.5rem; overflow: hidden; }
 .portfolio-home .project-preview {
   display: flex; flex-direction: column; justify-content: space-between;
   min-height: 245px; padding: 1.75rem; margin: -1.5rem -1.5rem 1.5rem;
-  background: #e8e0d1; border-bottom: 1px solid var(--line);
+  background: var(--tile-bg); border-bottom: 1px solid var(--line);
 }
-.portfolio-home .project-preview--repd { background: #232a25; color: #f6f2ea; }
-.portfolio-home .project-preview--wellness { background: #e4e9dc; color: #28392d; }
-.portfolio-home .project-preview--data { background: #efdfd4; color: #71341f; }
+.portfolio-home .project-preview--repd { background: var(--tile-a-bg); color: var(--tile-a-ink); }
+.portfolio-home .project-preview--wellness { background: var(--tile-b-bg); color: var(--tile-b-ink); }
+.portfolio-home .project-preview--data { background: var(--tile-c-bg); color: var(--tile-c-ink); }
 .portfolio-home .preview-label {
   font-size: .75rem; line-height: 1.5; font-weight: 600;
   letter-spacing: .06em; text-transform: uppercase; margin: 0 0 1rem;
@@ -1413,19 +1451,33 @@ li:last-child { margin-bottom: 0; }
   list-style: none; padding: 0; margin: 0 0 .75rem; font-size: .875rem;
 }
 .portfolio-home .preview-flow li { margin: 0; }
-.portfolio-home .preview-flow li + li::before { content: '→'; margin-right: .65rem; opacity: .65; }
+/* .65 put this at 3.29:1 on the Cluckin tile, the tightest of the three.
+   .8 is 4.63:1 there and still reads as quieter than the words it separates. */
+.portfolio-home .preview-flow li + li::before { content: '→'; margin-right: .65rem; opacity: .8; }
 .portfolio-home .preview-caption { font-size: .75rem; margin: 0; opacity: .85; }
-.portfolio-home .preview-number { font-family: var(--display); font-size: 5rem; line-height: 1; margin: 0 0 1rem; }
-.portfolio-home .preview-number span { display: block; font-family: var(--font); font-size: 1rem; margin-top: .5rem; }
 .portfolio-home .project--selected .project__go { display: none; }
 .portfolio-home .project__case { margin: 1.25rem 0 0; }
 .portfolio-home .project__links { margin-top: 1rem; }
 .portfolio-home .portfolio-more { border-top: 1px solid var(--line); margin-top: 2rem; }
+/* The same + / - marker as .more. These used to keep the browser's own
+   triangle, so one page carried two disclosure vocabularies: a custom marker
+   on "More achievements" and a native triangle on everything else. */
 .portfolio-home .portfolio-more > summary,
 .portfolio-home .quote-more > summary {
-  cursor: pointer; min-height: 48px; padding: .9rem .15rem;
+  cursor: pointer; list-style: none; min-height: 48px; padding: .9rem .15rem;
+  display: flex; align-items: center; gap: .55rem;
   font-size: .875rem; font-weight: 600; color: var(--ink);
 }
+.portfolio-home .portfolio-more > summary::-webkit-details-marker,
+.portfolio-home .quote-more > summary::-webkit-details-marker { display: none; }
+.portfolio-home .portfolio-more > summary::before,
+.portfolio-home .quote-more > summary::before {
+  content: "+"; flex: none;
+  font-family: var(--font); font-size: 1rem; line-height: 1;
+  color: var(--accent-ink);
+}
+.portfolio-home .portfolio-more[open] > summary::before,
+.portfolio-home .quote-more[open] > summary::before { content: "\2212"; }
 .portfolio-home .portfolio-more[open] > summary { margin-bottom: 1rem; }
 .portfolio-home .portfolio-more > summary:hover,
 .portfolio-home .quote-more > summary:hover { color: var(--accent-ink); }
@@ -1434,7 +1486,7 @@ li:last-child { margin-bottom: 0; }
 .portfolio-home .about__skills .tags { gap: .5rem; }
 .portfolio-home .about__skills .tag {
   padding: .35rem .65rem; border: 1px solid var(--line);
-  background: var(--bg); border-radius: 3px; line-height: 1.5; margin: 0;
+  background: var(--bg); line-height: 1.5; margin: 0;
 }
 .portfolio-home .about__skills .tag::before,
 .portfolio-home .about__skills .tag::after { content: none; }
