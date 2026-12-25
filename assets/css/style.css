@@ -45,6 +45,15 @@
   --shadow-1: 0 1px 2px rgba(60,44,24,.05), 0 6px 18px -6px rgba(60,44,24,.10);
   --shadow-2: 0 1px 2px rgba(60,44,24,.06), 0 18px 40px -14px rgba(60,44,24,.20);
 
+  /* Pastel card grounds, one per section from Experience to Endorsements,
+     drawn from the same family as the project tiles. Each has a lighter
+     inset for panels inside the card and a border in its own hue. Every
+     ink used on them, down to ink-3 and accent-ink, clears 4.5:1. */
+  --sage:   #e7ecdf;  --sage-in:   #f3f6ee;  --sage-line:   #d3dcc6;
+  --blush:  #f6e9e0;  --blush-in:  #fbf3ee;  --blush-line:  #ead3c5;
+  --butter: #f2ead3;  --butter-in: #f9f5e8;  --butter-line: #e2d6b4;
+  --mist:   #e6ebee;  --mist-in:   #f2f5f7;  --mist-line:   #cfd8de;
+
   --display: "Instrument Serif", Georgia, "Times New Roman", serif;
   --heading: "Archivo", "Inter", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
   --font:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -1513,7 +1522,8 @@ li:last-child { margin-bottom: 0; }
 .portfolio-home .about__skills .tags { gap: .5rem; }
 .portfolio-home .about__skills .tag {
   padding: .35rem .65rem; border: 1px solid var(--line);
-  background: var(--bg); line-height: 1.5; margin: 0;
+  background: var(--card-in, var(--bg)); border-color: var(--card-line, var(--line));
+  line-height: 1.5; margin: 0;
 }
 .portfolio-home .about__skills .tag::before,
 .portfolio-home .about__skills .tag::after { content: none; }
@@ -1622,12 +1632,21 @@ li:last-child { margin-bottom: 0; }
    went flat halfway down. Three levels now: the ground, a raised card, and an
    inset panel inside a card. No hover lift, because none of these are links
    and a card that rises under the cursor promises a click. */
+.portfolio-home #experience     { --card: var(--sage);   --card-in: var(--sage-in);   --card-line: var(--sage-line); }
+.portfolio-home #about          { --card: var(--blush);  --card-in: var(--blush-in);  --card-line: var(--blush-line); }
+.portfolio-home #certifications { --card: var(--butter); --card-in: var(--butter-in); --card-line: var(--butter-line); }
+.portfolio-home #endorsements   { --card: var(--mist);   --card-in: var(--mist-in);   --card-line: var(--mist-line); }
+
 .portfolio-home .role,
 .portfolio-home .about,
 .portfolio-home .creds-split,
 .portfolio-home .quote {
-  background: var(--surface); border: 1px solid var(--line);
+  background: var(--card); border: 1px solid var(--card-line);
   box-shadow: var(--shadow-1);
+}
+/* Rules inside a card take its hue, so a cream hairline does not cut across it. */
+.portfolio-home :is(.role, .about, .creds-split, .quote) :is(.more, .portfolio-more, .skill-group, .cred-row, figcaption, .about__skills) {
+  border-color: var(--card-line);
 }
 
 /* Experience: one card per role, the current one raised highest. */
@@ -1637,7 +1656,7 @@ li:last-child { margin-bottom: 0; }
 .portfolio-home .role:not(.role--past) { box-shadow: var(--shadow-2); }
 .portfolio-home .role__scope { border-bottom: 0; padding-bottom: 0; }
 .portfolio-home .win {
-  padding: 1.35rem; background: var(--bg); border: 1px solid var(--line);
+  padding: 1.35rem; background: var(--card-in); border: 1px solid var(--card-line);
 }
 @media (min-width: 64rem) {
   .portfolio-home .wins { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
@@ -1646,8 +1665,8 @@ li:last-child { margin-bottom: 0; }
 /* About: the note becomes the inset panel, so the card has a front and a back. */
 .portfolio-home .about { padding: 2.25rem; gap: 1.75rem; }
 .portfolio-home .about__note {
-  padding: 1.35rem 1.5rem; background: var(--bg);
-  border: 1px solid var(--line); max-width: none;
+  padding: 1.35rem 1.5rem; background: var(--card-in);
+  border: 1px solid var(--card-line); max-width: none;
 }
 .portfolio-home .about .portfolio-more { margin-bottom: -1rem; }
 .portfolio-home .skill-group:last-child { border-bottom: 0; }
@@ -1658,7 +1677,7 @@ li:last-child { margin-bottom: 0; }
 .portfolio-home .cred-row:last-child { border-bottom: 0; }
 .portfolio-home .certs { gap: 1rem; }
 .portfolio-home .cert {
-  padding: 1rem 1.15rem; background: var(--bg); border: 1px solid var(--line);
+  padding: 1rem 1.15rem; background: var(--card-in); border: 1px solid var(--card-line);
   align-content: start;      /* a short one beside a tall one keeps its lines together */
 }
 /* Two across leaves about 200px a panel on a tablet once the card has padding. */
